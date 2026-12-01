@@ -1329,11 +1329,11 @@ function saveConfigOriginal() {
                                 }
 
                                 let lvlColor = "text-gray-600 bg-gray-100";
-                                if (displayLevel === 'ยอดเยี่ยม' || displayLevel === 'ดีมาก' || displayLevel === 'ดีเลิศ') lvlColor = "text-green-700 bg-green-100";
+                                if (displayLevel === 'ยอดเยี่ยม' || displayLevel === 'ดีมาก' || displayLevel === 'ดีมาก') lvlColor = "text-green-700 bg-green-100";
                                 else if (displayLevel === 'ดี') lvlColor = "text-blue-700 bg-blue-100";
                                 else if (displayLevel === 'ปานกลาง' || displayLevel === 'พอใช้') lvlColor = "text-yellow-700 bg-yellow-100";
-                                else if (displayLevel === 'ควรพัฒนา' || displayLevel === 'ควรปรับปรุง') lvlColor = "text-orange-700 bg-orange-100";
-                                else if (displayLevel === 'ไม่ผ่าน') lvlColor = "text-red-700 bg-red-100";
+                                else if (displayLevel === 'พอใช้' || displayLevel === 'ควรปรับปรุง') lvlColor = "text-orange-700 bg-orange-100";
+                                else if (displayLevel === 'ปรับปรุง') lvlColor = "text-red-700 bg-red-100";
                                 
                                 let docBtns = `<a href="preview_report.html?id=${row.id}" target="_blank" class="inline-flex items-center justify-center bg-red-600 text-white px-3 py-1.5 rounded text-sm hover:bg-red-700 transition shadow-sm" title="ดูรายงาน / พิมพ์ PDF"><i class="fas fa-print"></i></a>`;
                                 
@@ -2830,7 +2830,7 @@ function saveConfigOriginal() {
             const max = parseInt(document.getElementById('edit-display-max').innerText, 10) || 1;
             const percentVal = parseFloat(((sum / max) * 100).toFixed(2));
 
-            let level = "ไม่ผ่าน", color = "text-red-600 border-red-200";
+            let level = "ปรับปรุง", color = "text-red-600 border-red-200";
             if (window.evaluationCriteria && window.evaluationCriteria.length > 0) {
                 const criteria = window.evaluationCriteria;
                 for (let i = 0; i < criteria.length; i++) {
@@ -2844,11 +2844,11 @@ function saveConfigOriginal() {
                     }
                 }
             } else {
-                if (percentVal >= 91) { level = "ยอดเยี่ยม"; color = "text-green-600 border-green-200"; }
-                else if (percentVal >= 81) { level = "ดีเลิศ"; color = "text-green-600 border-green-200"; }
-                else if (percentVal >= 71) { level = "ดี"; color = "text-blue-600 border-blue-200"; }
-                else if (percentVal >= 61) { level = "ปานกลาง"; color = "text-yellow-600 border-yellow-200"; }
-                else { level = "ควรพัฒนา"; color = "text-orange-600 border-orange-200"; }
+                if (percentVal >= 91) { level = "ดีมาก"; color = "text-green-600 border-green-200"; }
+                else if (percentVal >= 81) { level = "ดี"; color = "text-green-600 border-green-200"; }
+                else if (percentVal >= 71) { level = "ปานกลาง"; color = "text-blue-600 border-blue-200"; }
+                else if (percentVal >= 61) { level = "พอใช้"; color = "text-yellow-600 border-yellow-200"; }
+                else { level = "ปรับปรุง"; color = "text-orange-600 border-orange-200"; }
             }
 
             document.getElementById('edit-display-total').innerText = sum;
