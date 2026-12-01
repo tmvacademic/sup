@@ -542,11 +542,11 @@
             }
             
             const colorOptions = [
-                { val: 'green', label: 'เขียว (ยอดเยี่ยม / ดีเลิศ)' },
+                { val: 'green', label: 'เขียว (ยอดเยี่ยม / ดีมาก)' },
                 { val: 'blue', label: 'น้ำเงิน (ดี)' },
                 { val: 'yellow', label: 'เหลือง (ปานกลาง)' },
-                { val: 'orange', label: 'ส้ม (ควรพัฒนา)' },
-                { val: 'red', label: 'แดง (ไม่ผ่าน)' }
+                { val: 'orange', label: 'ส้ม (พอใช้)' },
+                { val: 'red', label: 'แดง (ปรับปรุง)' }
             ];
             
             criteriaData.forEach((item, index) => {
@@ -1143,11 +1143,11 @@ function saveConfigOriginal() {
                     }
                 }
             } else {
-                if (percentVal >= 91) { level = "ยอดเยี่ยม"; color = "text-green-600 border-green-200"; }
-                else if (percentVal >= 81) { level = "ดีเลิศ"; color = "text-green-600 border-green-200"; }
-                else if (percentVal >= 71) { level = "ดี"; color = "text-blue-600 border-blue-200"; }
-                else if (percentVal >= 61) { level = "ปานกลาง"; color = "text-yellow-600 border-yellow-200"; }
-                else { level = "ควรพัฒนา"; color = "text-orange-600 border-orange-200"; }
+                if (percentVal >= 91) { level = "ดีมาก"; color = "text-green-600 border-green-200"; }
+                else if (percentVal >= 81) { level = "ดี"; color = "text-green-600 border-green-200"; }
+                else if (percentVal >= 71) { level = "ปานกลาง"; color = "text-blue-600 border-blue-200"; }
+                else if (percentVal >= 61) { level = "พอใช้"; color = "text-yellow-600 border-yellow-200"; }
+                else { level = "ปรับปรุง"; color = "text-orange-600 border-orange-200"; }
             }
 
             document.getElementById('display-total').innerText = sum;
@@ -1321,11 +1321,11 @@ function saveConfigOriginal() {
                                     const matched = window.evaluationCriteria.find(c => percentVal >= Number(c.min) && percentVal <= Number(c.max));
                                     if (matched) displayLevel = matched.name;
                                 } else {
-                                    if (percentVal >= 91) displayLevel = "ยอดเยี่ยม";
-                                    else if (percentVal >= 81) displayLevel = "ดีเลิศ";
-                                    else if (percentVal >= 71) displayLevel = "ดี";
-                                    else if (percentVal >= 61) displayLevel = "ปานกลาง";
-                                    else if (percentVal > 0) displayLevel = "ควรพัฒนา";
+                                    if (percentVal >= 91) displayLevel = "ดีมาก";
+                                    else if (percentVal >= 81) displayLevel = "ดี";
+                                    else if (percentVal >= 71) displayLevel = "ปานกลาง";
+                                    else if (percentVal >= 61) displayLevel = "พอใช้";
+                                    else if (percentVal > 0) displayLevel = "ปรับปรุง";
                                 }
 
                                 let lvlColor = "text-gray-600 bg-gray-100";
