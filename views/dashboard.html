@@ -1143,10 +1143,10 @@ function saveConfigOriginal() {
                     }
                 }
             } else {
-                if (percentVal >= 91) { level = "ดีมาก"; color = "text-green-600 border-green-200"; }
-                else if (percentVal >= 81) { level = "ดี"; color = "text-green-600 border-green-200"; }
-                else if (percentVal >= 71) { level = "ปานกลาง"; color = "text-blue-600 border-blue-200"; }
-                else if (percentVal >= 61) { level = "พอใช้"; color = "text-yellow-600 border-yellow-200"; }
+                if (percentVal >= 90) { level = "ดีมาก"; color = "text-green-600 border-green-200"; }
+                else if (percentVal >= 80) { level = "ดี"; color = "text-green-600 border-green-200"; }
+                else if (percentVal >= 70) { level = "ปานกลาง"; color = "text-blue-600 border-blue-200"; }
+                else if (percentVal >= 60) { level = "พอใช้"; color = "text-yellow-600 border-yellow-200"; }
                 else { level = "ปรับปรุง"; color = "text-orange-600 border-orange-200"; }
             }
 
@@ -1321,10 +1321,10 @@ function saveConfigOriginal() {
                                     const matched = window.evaluationCriteria.find(c => percentVal >= Number(c.min) && percentVal <= Number(c.max));
                                     if (matched) displayLevel = matched.name;
                                 } else {
-                                    if (percentVal >= 91) displayLevel = "ดีมาก";
-                                    else if (percentVal >= 81) displayLevel = "ดี";
-                                    else if (percentVal >= 71) displayLevel = "ปานกลาง";
-                                    else if (percentVal >= 61) displayLevel = "พอใช้";
+                                    if (percentVal >= 90) displayLevel = "ดีมาก";
+                                    else if (percentVal >= 80) displayLevel = "ดี";
+                                    else if (percentVal >= 70) displayLevel = "ปานกลาง";
+                                    else if (percentVal >= 60) displayLevel = "พอใช้";
                                     else if (percentVal > 0) displayLevel = "ปรับปรุง";
                                 }
 
@@ -2844,10 +2844,10 @@ function saveConfigOriginal() {
                     }
                 }
             } else {
-                if (percentVal >= 91) { level = "ดีมาก"; color = "text-green-600 border-green-200"; }
-                else if (percentVal >= 81) { level = "ดี"; color = "text-green-600 border-green-200"; }
-                else if (percentVal >= 71) { level = "ปานกลาง"; color = "text-blue-600 border-blue-200"; }
-                else if (percentVal >= 61) { level = "พอใช้"; color = "text-yellow-600 border-yellow-200"; }
+                if (percentVal >= 90) { level = "ดีมาก"; color = "text-green-600 border-green-200"; }
+                else if (percentVal >= 80) { level = "ดี"; color = "text-green-600 border-green-200"; }
+                else if (percentVal >= 70) { level = "ปานกลาง"; color = "text-blue-600 border-blue-200"; }
+                else if (percentVal >= 60) { level = "พอใช้"; color = "text-yellow-600 border-yellow-200"; }
                 else { level = "ปรับปรุง"; color = "text-orange-600 border-orange-200"; }
             }
 
