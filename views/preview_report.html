@@ -278,11 +278,11 @@
                 let evaluationCriteria = globalSettings.evaluation_criteria || [];
                 if (evaluationCriteria.length === 0) {
                     evaluationCriteria = [
-                        { name: "ยอดเยี่ยม", min: 91, max: 100 },
-                        { name: "ดีเลิศ", min: 81, max: 90 },
-                        { name: "ดี", min: 71, max: 80 },
-                        { name: "ปานกลาง", min: 61, max: 70 },
-                        { name: "ควรพัฒนา", min: 0, max: 60 }
+                        { name: "ดีมาก", min: 91, max: 100 },
+                        { name: "ดี", min: 81, max: 90 },
+                        { name: "ปานกลาง", min: 71, max: 80 },
+                        { name: "พอใช้", min: 61, max: 70 },
+                        { name: "ปรับปรุง", min: 0, max: 60 }
                     ];
                 }
                 evaluationCriteria.sort((a, b) => Number(b.min) - Number(a.min));
@@ -293,15 +293,15 @@
                 if (matchedCriteria) {
                     computedLevel = matchedCriteria.name;
                 } else if (percentVal >= 91) {
-                    computedLevel = "ยอดเยี่ยม";
+                    computedLevel = "ดีมาก";
                 } else if (percentVal >= 81) {
-                    computedLevel = "ดีเลิศ";
-                } else if (percentVal >= 71) {
                     computedLevel = "ดี";
-                } else if (percentVal >= 61) {
+                } else if (percentVal >= 71) {
                     computedLevel = "ปานกลาง";
+                } else if (percentVal >= 61) {
+                    computedLevel = "พอใช้";
                 } else {
-                    computedLevel = "ควรพัฒนา";
+                    computedLevel = "ปรับปรุง";
                 }
                 record.displayLevel = computedLevel || record.level || '';
 
@@ -350,11 +350,11 @@
                 function calculateCategoryLevel(pct) {
                     const matched = evaluationCriteria.find(c => pct >= Number(c.min) && pct <= Number(c.max));
                     if (matched) return matched.name;
-                    if (pct >= 91) return "ยอดเยี่ยม";
-                    if (pct >= 81) return "ดีเลิศ";
-                    if (pct >= 71) return "ดี";
-                    if (pct >= 61) return "ปานกลาง";
-                    return "ควรพัฒนา";
+                    if (pct >= 91) return "ดีมาก";
+                    if (pct >= 81) return "ดี";
+                    if (pct >= 71) return "ปานกลาง";
+                    if (pct >= 61) return "พอใช้";
+                    return "ปรับปรุง";
                 }
 
                 let totalMaxScore = 0;
