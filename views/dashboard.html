@@ -3407,7 +3407,7 @@ function saveConfigOriginal() {
             if (!ctx) return;
             
             // Prepare default data structure
-            const levelStats = {'ดีมาก': 0, 'ดี': 0, 'พอใช้': 0, 'ปรับปรุง': 0};
+            const levelStats = {'ดีมาก': 0, 'ดี': 0, 'ปานกลาง': 0, 'พอใช้': 0, 'ปรับปรุง': 0};
             levelsData.forEach(item => {
                 if (levelStats[item.level] !== undefined) {
                     levelStats[item.level] = parseInt(item.count, 10);
