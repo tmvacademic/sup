@@ -140,7 +140,7 @@ function loadDashboardStats() {
                 document.getElementById('stat-total-teachers').innerText = data.data.total_teachers;
                 
                 const levelsKeys = Object.keys(data.data.levels || {});
-                const topKey = levelsKeys.length > 0 ? levelsKeys[0] : 'ยอดเยี่ยม';
+                const topKey = levelsKeys.length > 0 ? levelsKeys[0] : 'ดีมาก';
                 const excellentCount = data.data.levels[topKey] || 0;
                 document.getElementById('stat-level-excellent').innerText = excellentCount;
             }
